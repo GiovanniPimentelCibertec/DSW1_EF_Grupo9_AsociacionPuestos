@@ -1,0 +1,26 @@
+@model Puesto
+
+<div class="row g-3">
+    <div class="col-md-3">
+        <label asp-for="Codigo" class="form-label"></label>
+        <input asp-for="Codigo" class="form-control" />
+        <span asp-validation-for="Codigo" class="text-danger"></span>
+    </div>
+    <div class="col-md-5">
+        <label asp-for="Ubicacion" class="form-label"></label>
+        <input asp-for="Ubicacion" class="form-control" />
+        <span asp-validation-for="Ubicacion" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Giro" class="form-label"></label>
+        <input asp-for="Giro" class="form-control" />
+        <span asp-validation-for="Giro" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="IdSocio" class="form-label"></label>
+        <select asp-for="IdSocio" asp-items="ViewBag.Socios" class="form-select">
+            <option value="">La propia asociación</option>
+        </select>
+        <div class="form-text">Si el puesto no es de un socio, déjelo a nombre de la asociación.</div>
+    </div>
+</div>

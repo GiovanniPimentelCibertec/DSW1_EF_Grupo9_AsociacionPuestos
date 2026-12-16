@@ -1,0 +1,35 @@
+@{
+    int p = ViewBag.p ?? 0;
+    int paginas = ViewBag.paginas ?? 1;
+
+    // Arma el enlace conservando los filtros que ya están en la URL
+    string Enlace(int numero)
+    {
+        var query = Context.Request.Query
+            .Where(x => x.Key != "p")
+            .Select(x => new KeyValuePair<string, string?>(x.Key, x.Value.ToString()))
+            .ToList();
+        query.Add(new KeyValuePair<string, string?>("p", numero.ToString()));
+        return Context.Request.Path + QueryString.Create(query).ToString();
+    }
+}
+@if (paginas > 1)
+{
+    <nav>
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(p == 0 ? "disabled" : "")">
+                <a class="page-link" href="@Enlace(p - 1)">Anterior</a>
+            </li>
+            @for (int i = 0; i < paginas; i++)
+            {
+                <li class="page-item @(i == p ? "active" : "")">
+                    <a class="page-link" href="@Enlace(i)">@(i + 1)</a>
+                </li>
+            }
+            <li class="page-item @(p == paginas - 1 ? "disabled" : "")">
+                <a class="page-link" href="@Enlace(p + 1)">Siguiente</a>
+            </li>
+        </ul>
+    </nav>
+}
+<p class="text-center text-muted small">Página @(p + 1) de @paginas - @ViewBag.total registro(s)</p>

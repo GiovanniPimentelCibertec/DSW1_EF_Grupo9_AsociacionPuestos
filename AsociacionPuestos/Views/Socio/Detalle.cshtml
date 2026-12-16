@@ -1,0 +1,39 @@
+@model Socio
+@{
+    ViewData["Title"] = "Detalle del socio";
+    var puestos = (List<Puesto>)ViewBag.Puestos;
+}
+
+<h2>@Model.NombreCompleto</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">DNI</dt>
+    <dd class="col-sm-10">@Model.Dni</dd>
+    <dt class="col-sm-2">Teléfono</dt>
+    <dd class="col-sm-10">@Model.Telefono</dd>
+    <dt class="col-sm-2">Dirección</dt>
+    <dd class="col-sm-10">@Model.Direccion</dd>
+    <dt class="col-sm-2">Estado</dt>
+    <dd class="col-sm-10">@(Model.Activo ? "Activo" : "Inactivo")</dd>
+</dl>
+
+<h4>Puestos del socio</h4>
+<table class="table table-sm table-bordered">
+    <thead class="table-light">
+        <tr><th>Código</th><th>Ubicación</th><th>Giro</th></tr>
+    </thead>
+    <tbody>
+        @if (puestos.Count == 0)
+        {
+            <tr><td colspan="3" class="text-muted text-center">No tiene puestos.</td></tr>
+        }
+        @foreach (var p in puestos)
+        {
+            <tr><td>@p.Codigo</td><td>@p.Ubicacion</td><td>@p.Giro</td></tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Editar" asp-route-id="@Model.IdSocio" class="btn btn-primary">Editar</a>
+<a asp-controller="Reporte" asp-action="DeudasSocio" asp-route-idSocio="@Model.IdSocio" class="btn btn-outline-dark">Ver sus deudas</a>
+<a asp-action="Index" class="btn btn-secondary">Volver</a>
