@@ -1,0 +1,59 @@
+@model LoginViewModel
+@inject IWebHostEnvironment Entorno
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title text-center mb-3">Iniciar sesión</h4>
+                <partial name="_Alertas" />
+                <form asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post">
+                    <div class="mb-3">
+                        <label asp-for="Usuario" class="form-label"></label>
+                        <input asp-for="Usuario" class="form-control" autofocus />
+                        <span asp-validation-for="Usuario" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Clave" class="form-label"></label>
+                        <input asp-for="Clave" class="form-control" />
+                        <span asp-validation-for="Clave" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Ingresar</button>
+                </form>
+            </div>
+        </div>
+
+        @* Solo se muestra en desarrollo, no en el servidor publicado *@
+        @if (Entorno.IsDevelopment())
+        {
+            <div class="card mt-3 bg-light">
+                <div class="card-body small">
+                    <p class="fw-bold mb-2">Usuarios de prueba</p>
+                    <table class="table table-sm mb-2">
+                        <thead><tr><th>Perfil</th><th>Usuario</th><th>Clave</th></tr></thead>
+                        <tbody>
+                            <tr><td>Administrador</td><td>admin</td><td>admin123</td></tr>
+                            <tr><td>Cajero</td><td>cajero</td><td>cajero123</td></tr>
+                        </tbody>
+                    </table>
+                    <button type="button" class="btn btn-outline-success btn-sm btn-prueba" data-usuario="admin" data-clave="admin123">Entrar como admin</button>
+                    <button type="button" class="btn btn-outline-success btn-sm btn-prueba" data-usuario="cajero" data-clave="cajero123">Entrar como cajero</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(".btn-prueba").on("click", function () {
+            $("#Usuario").val($(this).data("usuario"));
+            $("#Clave").val($(this).data("clave"));
+            $(this).closest(".row").find("form").submit();
+        });
+    </script>
+}

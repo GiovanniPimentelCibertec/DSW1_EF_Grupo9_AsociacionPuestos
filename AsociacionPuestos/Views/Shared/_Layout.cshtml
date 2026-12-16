@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Asociación de Comerciantes</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AsociacionPuestos.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-success mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Deuda" asp-action="Index">Asociación de Comerciantes</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="navbar-collapse collapse">
+                        <ul class="navbar-nav me-auto">
+                            @if (User.IsInRole("Administrador"))
+                            {
+                                <li class="nav-item"><a class="nav-link" asp-controller="Socio" asp-action="Index">Socios</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="Puesto" asp-action="Index">Puestos</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="Concepto" asp-action="Index">Conceptos</a></li>
+                            }
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Deudas</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Deuda" asp-action="Index">Consultar deudas</a></li>
+                                    @if (User.IsInRole("Administrador"))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Deuda" asp-action="Generar">Generar deuda a un puesto</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Deuda" asp-action="Masiva">Generar deuda masiva</a></li>
+                                    }
+                                </ul>
+                            </li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Pago" asp-action="Index">Registrar pago</a></li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Reportes</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Reporte" asp-action="Caja">Reporte de caja</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Reporte" asp-action="DeudasSocio">Deudas por socio</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Consulta" asp-action="Index">Consulta gRPC</a></li>
+                        </ul>
+                        <span class="navbar-text text-white me-3">@User.Identity.Name (@(User.IsInRole("Administrador") ? "Administrador" : "Cajero"))</span>
+                        <form asp-controller="Cuenta" asp-action="Logout" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-outline-light btn-sm">Salir</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="contenedorAvisos"></div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - DSW1 - Grupo 9
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <script src="~/lib/microsoft-signalr/signalr.min.js"></script>
+        <script src="~/js/notificaciones.js" asp-append-version="true"></script>
+    }
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
