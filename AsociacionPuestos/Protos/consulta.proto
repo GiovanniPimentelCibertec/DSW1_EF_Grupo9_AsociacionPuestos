@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+option csharp_namespace = "AsociacionPuestos.Protos";
+
+package consulta;
+
+service ConsultaPuesto {
+  rpc ObtenerEstadoCuenta (PuestoRequest) returns (EstadoCuentaReply);
+}
+
+message PuestoRequest {
+  string codigo = 1;
+}
+
+message ItemDeuda {
+  int32 id_deuda = 1;
+  string concepto = 2;
+  string periodo = 3;
+  double importe = 4;
+}
+
+message EstadoCuentaReply {
+  bool encontrado = 1;
+  string codigo = 2;
+  string propietario = 3;
+  string giro = 4;
+  int32 cantidad_pendiente = 5;
+  double total_pendiente = 6;
+  repeated ItemDeuda items = 7;
+}

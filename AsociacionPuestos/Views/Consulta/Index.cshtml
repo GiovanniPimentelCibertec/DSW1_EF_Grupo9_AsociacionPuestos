@@ -1,0 +1,47 @@
+@using AsociacionPuestos.Protos
+@model EstadoCuentaReply?
+@{
+    ViewData["Title"] = "Consulta gRPC";
+}
+
+<h2>Estado de cuenta de un puesto</h2>
+<p class="text-muted">Esta consulta se resuelve con el servicio gRPC <code>ConsultaPuesto</code>.</p>
+
+<partial name="_Alertas" />
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <input type="text" name="codigo" value="@ViewBag.Codigo" class="form-control" placeholder="Código del puesto, ej. A-01" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Consultar</button>
+    </div>
+</form>
+
+@if (Model != null)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">Puesto @Model.Codigo</h5>
+            <p class="mb-1">Propietario: @Model.Propietario</p>
+            <p class="mb-1">Giro: @Model.Giro</p>
+            <p class="mb-0">Deudas pendientes: <strong>@Model.CantidadPendiente</strong> - Total: <strong>S/ @Model.TotalPendiente.ToString("N2")</strong></p>
+        </div>
+    </div>
+
+    <table class="table table-sm table-bordered">
+        <thead class="table-light">
+            <tr><th>Concepto</th><th>Periodo</th><th class="text-end">Importe (S/)</th></tr>
+        </thead>
+        <tbody>
+            @if (Model.Items.Count == 0)
+            {
+                <tr><td colspan="3" class="text-center text-muted">No tiene deudas pendientes.</td></tr>
+            }
+            @foreach (var item in Model.Items)
+            {
+                <tr><td>@item.Concepto</td><td>@item.Periodo</td><td class="text-end">@item.Importe.ToString("N2")</td></tr>
+            }
+        </tbody>
+    </table>
+}

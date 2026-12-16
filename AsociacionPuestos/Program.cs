@@ -1,5 +1,7 @@
-﻿using AsociacionPuestos.Hubs;
+using AsociacionPuestos.Hubs;
+using AsociacionPuestos.Protos;
 using AsociacionPuestos.Repositorios;
+using AsociacionPuestos.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -41,6 +43,14 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     });
 
 builder.Services.AddSignalR();
+builder.Services.AddGrpc();
+builder.Services.AddGrpcClient<ConsultaPuesto.ConsultaPuestoClient>(o =>
+{
+    o.Address = new Uri(builder.Configuration["GrpcUrl"]!);
+});
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
@@ -51,11 +61,15 @@ if (!app.Environment.IsDevelopment())
 }
 app.UseStaticFiles();
 
+app.UseSwagger();
+app.UseSwaggerUI();
+
 app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.MapGrpcService<ConsultaPuestoService>();
 app.MapHub<NotificacionHub>("/notificacionHub");
 
 app.MapControllerRoute(
