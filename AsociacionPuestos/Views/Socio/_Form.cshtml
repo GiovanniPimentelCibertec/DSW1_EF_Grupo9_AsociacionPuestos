@@ -1,0 +1,29 @@
+@model Socio
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <label asp-for="Dni" class="form-label"></label>
+        <input asp-for="Dni" class="form-control" maxlength="8" />
+        <span asp-validation-for="Dni" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Nombres" class="form-label"></label>
+        <input asp-for="Nombres" class="form-control" />
+        <span asp-validation-for="Nombres" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Apellidos" class="form-label"></label>
+        <input asp-for="Apellidos" class="form-control" />
+        <span asp-validation-for="Apellidos" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Telefono" class="form-label"></label>
+        <input asp-for="Telefono" class="form-control" />
+        <span asp-validation-for="Telefono" class="text-danger"></span>
+    </div>
+    <div class="col-md-8">
+        <label asp-for="Direccion" class="form-label"></label>
+        <input asp-for="Direccion" class="form-control" />
+        <span asp-validation-for="Direccion" class="text-danger"></span>
+    </div>
+</div>

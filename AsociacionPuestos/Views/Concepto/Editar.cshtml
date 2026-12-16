@@ -1,0 +1,36 @@
+@model Concepto
+@{
+    ViewData["Title"] = "Editar concepto";
+}
+
+<h2>Editar concepto de cobro</h2>
+<partial name="_Alertas" />
+
+<form asp-action="Editar" method="post" class="card card-body">
+    <input type="hidden" asp-for="IdConcepto" />
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="Nombre" class="form-label"></label>
+            <input asp-for="Nombre" class="form-control" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Importe" class="form-label">Importe (S/)</label>
+            <input asp-for="Importe" class="form-control" type="number" step="0.01" min="0.01" />
+            <span asp-validation-for="Importe" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="form-check mt-3">
+        <input asp-for="Activo" class="form-check-input" />
+        <label asp-for="Activo" class="form-check-label"></label>
+    </div>
+    <p class="form-text">Cambiar el importe solo afecta a las deudas que se generen desde ahora.</p>
+    <div>
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

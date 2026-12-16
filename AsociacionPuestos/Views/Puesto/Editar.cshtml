@@ -1,0 +1,24 @@
+@model Puesto
+@{
+    ViewData["Title"] = "Editar puesto";
+}
+
+<h2>Editar puesto</h2>
+<partial name="_Alertas" />
+
+<form asp-action="Editar" method="post" class="card card-body">
+    <input type="hidden" asp-for="IdPuesto" />
+    <partial name="_Form" model="Model" />
+    <div class="form-check mt-3">
+        <input asp-for="Activo" class="form-check-input" />
+        <label asp-for="Activo" class="form-check-label"></label>
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
