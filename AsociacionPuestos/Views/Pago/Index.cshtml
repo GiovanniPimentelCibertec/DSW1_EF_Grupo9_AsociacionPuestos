@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "Registrar pago";
+}
+
+<h2>Registrar pago</h2>
+<p class="text-muted">Elija el puesto, marque las deudas que va a pagar y confirme. Cada ítem se paga completo.</p>
+
+<div id="alerta"></div>
+
+<div class="row g-2 mb-3">
+    <div class="col-md-6">
+        <select id="cboPuesto" asp-items="ViewBag.Puestos" class="form-select">
+            <option value="">-- Seleccione un puesto --</option>
+        </select>
+    </div>
+</div>
+
+@Html.AntiForgeryToken()
+
+<table class="table table-bordered align-middle" id="tablaDeudas">
+    <thead class="table-dark">
+        <tr>
+            <th style="width: 40px;"><input type="checkbox" id="chkTodos" class="form-check-input" /></th>
+            <th>Concepto</th>
+            <th>Periodo</th>
+            <th class="text-end">Importe (S/)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td colspan="4" class="text-center text-muted">Seleccione un puesto.</td></tr>
+    </tbody>
+</table>
+
+<div class="d-flex justify-content-end align-items-center gap-3">
+    <span class="fs-5">Total a pagar: <strong>S/ <span id="lblTotal">0.00</span></strong></span>
+    <button type="button" id="btnPagar" class="btn btn-success" disabled>Registrar pago</button>
+</div>
+
+@section Scripts {
+    <script src="~/js/pago.js" asp-append-version="true"></script>
+}

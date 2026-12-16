@@ -1,0 +1,77 @@
+@model List<Deuda>
+@{
+    ViewData["Title"] = "Deudas";
+    string estado = ViewBag.Estado ?? "";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Deudas</h2>
+    @if (User.IsInRole("Administrador"))
+    {
+        <div>
+            <a asp-action="Generar" class="btn btn-outline-success">Generar a un puesto</a>
+            <a asp-action="Masiva" class="btn btn-success">Generar masiva</a>
+        </div>
+    }
+</div>
+
+<partial name="_Alertas" />
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="text" name="filtro" value="@ViewBag.Filtro" class="form-control" placeholder="Código de puesto o propietario" />
+    </div>
+    <div class="col-md-2">
+        <input type="month" name="periodo" value="@ViewBag.Periodo" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <select name="estado" class="form-select">
+            <option value="" selected="@(estado == "")">Todos</option>
+            <option value="Pendiente" selected="@(estado == "Pendiente")">Pendiente</option>
+            <option value="Pagado" selected="@(estado == "Pagado")">Pagado</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Limpiar</a>
+    </div>
+</form>
+
+<table class="table table-striped table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Puesto</th>
+            <th>Propietario</th>
+            <th>Concepto</th>
+            <th>Periodo</th>
+            <th class="text-end">Importe (S/)</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="6" class="text-center text-muted">No hay deudas con esos filtros.</td></tr>
+        }
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.CodigoPuesto</td>
+                <td>@d.Propietario</td>
+                <td>@d.Concepto</td>
+                <td>@d.Periodo</td>
+                <td class="text-end">@d.Importe.ToString("N2")</td>
+                <td>
+                    <span class="badge @(d.Estado == "Pendiente" ? "bg-warning text-dark" : "bg-success")">@d.Estado</span>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (ViewBag.TotalPendiente != null)
+{
+    <p class="text-end fw-bold">Total pendiente con estos filtros: S/ @(((decimal)ViewBag.TotalPendiente).ToString("N2"))</p>
+}
+
+<partial name="_Paginacion" />

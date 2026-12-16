@@ -1,0 +1,96 @@
+@model List<FilaDeudaSocio>
+@{
+    ViewData["Title"] = "Deudas por socio";
+    var socio = ViewBag.Socio as Socio;
+    var puestos = ViewBag.Puestos as List<Puesto>;
+    string estado = ViewBag.Estado ?? "";
+}
+
+<h2>Reporte de deudas por socio</h2>
+
+<partial name="_Alertas" />
+
+<form method="get" class="row g-2 mb-3 align-items-end">
+    <div class="col-md-5">
+        <label class="form-label" for="idSocio">Socio</label>
+        <select name="idSocio" id="idSocio" asp-items="ViewBag.Socios" class="form-select">
+            <option value="">-- Seleccione un socio --</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label" for="estado">Estado</label>
+        <select name="estado" id="estado" class="form-select">
+            <option value="" selected="@(estado == "")">Todos</option>
+            <option value="Pendiente" selected="@(estado == "Pendiente")">Pendientes</option>
+            <option value="Pagado" selected="@(estado == "Pagado")">Pagados</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Ver reporte</button>
+    </div>
+</form>
+
+@if (socio != null && puestos != null)
+{
+    <div class="row g-3 mb-3">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">@socio.NombreCompleto</h5>
+                    <p class="mb-1">DNI: @socio.Dni</p>
+                    <p class="mb-0">Puestos: @(puestos.Count == 0 ? "ninguno" : string.Join(", ", puestos.Select(x => x.Codigo)))</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-warning">
+                <div class="card-body">
+                    <div class="small">Total pendiente</div>
+                    <div class="fs-4 fw-bold">S/ @(((decimal)ViewBag.TotalPendiente).ToString("N2"))</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="small">Total pagado</div>
+                    <div class="fs-4 fw-bold">S/ @(((decimal)ViewBag.TotalPagado).ToString("N2"))</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <table class="table table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Puesto</th>
+                <th>Concepto</th>
+                <th>Periodo</th>
+                <th class="text-end">Importe (S/)</th>
+                <th>Estado</th>
+                <th>Pago</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr><td colspan="6" class="text-center text-muted">Sin registros.</td></tr>
+            }
+            @foreach (var f in Model)
+            {
+                <tr>
+                    <td>@f.CodigoPuesto</td>
+                    <td>@f.Concepto</td>
+                    <td>@f.Periodo</td>
+                    <td class="text-end">@f.Importe.ToString("N2")</td>
+                    <td>
+                        <span class="badge @(f.Estado == "Pendiente" ? "bg-warning text-dark" : "bg-success")">@f.Estado</span>
+                    </td>
+                    <td>@(f.IdPago == null ? "-" : $"Nro. {f.IdPago} del {f.FechaPago:dd/MM/yyyy}")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <partial name="_Paginacion" />
+}
