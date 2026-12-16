@@ -1,4 +1,5 @@
-﻿using AsociacionPuestos.Repositorios;
+﻿using AsociacionPuestos.Hubs;
+using AsociacionPuestos.Repositorios;
 using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +11,8 @@ builder.Services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
 builder.Services.AddScoped<ISocioRepositorio, SocioRepositorio>();
 builder.Services.AddScoped<IPuestoRepositorio, PuestoRepositorio>();
 builder.Services.AddScoped<IConceptoRepositorio, ConceptoRepositorio>();
+builder.Services.AddScoped<IDeudaRepositorio, DeudaRepositorio>();
+builder.Services.AddScoped<IPagoRepositorio, PagoRepositorio>();
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
@@ -37,6 +40,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         };
     });
 
+builder.Services.AddSignalR();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -50,6 +55,8 @@ app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.MapHub<NotificacionHub>("/notificacionHub");
 
 app.MapControllerRoute(
     name: "default",

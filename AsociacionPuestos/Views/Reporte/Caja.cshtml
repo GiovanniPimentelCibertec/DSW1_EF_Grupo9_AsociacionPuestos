@@ -1,0 +1,80 @@
+@model List<FilaCaja>
+@{
+    ViewData["Title"] = "Reporte de caja";
+}
+
+<h2>Reporte de caja</h2>
+
+<partial name="_Alertas" />
+
+<form method="get" class="row g-2 mb-3 align-items-end">
+    <div class="col-md-3">
+        <label class="form-label" for="desde">Desde</label>
+        <input type="date" name="desde" id="desde" value="@ViewBag.Desde" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label" for="hasta">Hasta</label>
+        <input type="date" name="hasta" id="hasta" value="@ViewBag.Hasta" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Consultar</button>
+    </div>
+</form>
+
+@if (ViewBag.TotalCaja != null)
+{
+    <div class="row g-3 mb-3">
+        <div class="col-md-4">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="small">Total recaudado</div>
+                    <div class="fs-4 fw-bold">S/ @(((decimal)ViewBag.TotalCaja).ToString("N2"))</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <div class="small">Pagos registrados</div>
+                    <div class="fs-4 fw-bold">@ViewBag.CantidadPagos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<table class="table table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Nro. pago</th>
+            <th>Fecha</th>
+            <th>Cajero</th>
+            <th>Puesto</th>
+            <th>Propietario</th>
+            <th>Concepto</th>
+            <th>Periodo</th>
+            <th class="text-end">Importe (S/)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="8" class="text-center text-muted">No hay pagos en ese rango de fechas.</td></tr>
+        }
+        @foreach (var f in Model)
+        {
+            <tr>
+                <td>@f.IdPago</td>
+                <td>@f.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@f.Cajero</td>
+                <td>@f.CodigoPuesto</td>
+                <td>@f.Propietario</td>
+                <td>@f.Concepto</td>
+                <td>@f.Periodo</td>
+                <td class="text-end">@f.Importe.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<partial name="_Paginacion" />

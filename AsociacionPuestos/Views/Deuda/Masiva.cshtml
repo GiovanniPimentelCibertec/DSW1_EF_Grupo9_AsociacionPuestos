@@ -1,0 +1,54 @@
+@model GenerarDeudaRequest
+@{
+    ViewData["Title"] = "Deuda masiva";
+    var puestos = (List<Puesto>)ViewBag.Puestos;
+}
+
+<h2>Generar deuda masiva</h2>
+<p class="text-muted">Marque los puestos y los conceptos. Si un puesto ya tiene ese concepto en el periodo, no se duplica.</p>
+<partial name="_Alertas" />
+
+<form asp-action="Masiva" method="post" class="card card-body">
+    <div class="row g-3">
+        <div class="col-md-3">
+            <label class="form-label" for="Periodo">Periodo</label>
+            <input type="month" name="Periodo" id="Periodo" value="@Model.Periodo" class="form-control" required />
+        </div>
+        <div class="col-md-9"></div>
+
+        <div class="col-md-7">
+            <div class="d-flex justify-content-between">
+                <label class="form-label">Puestos</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="marcarTodos" />
+                    <label class="form-check-label" for="marcarTodos">Marcar todos</label>
+                </div>
+            </div>
+            <div class="border rounded p-2" style="max-height: 320px; overflow-y: auto;">
+                @foreach (var p in puestos)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input chk-puesto" type="checkbox" name="IdsPuestos" value="@p.IdPuesto" id="pue_@p.IdPuesto"
+                               checked="@Model.IdsPuestos.Contains(p.IdPuesto)" />
+                        <label class="form-check-label" for="pue_@p.IdPuesto">@p.Codigo - @p.Propietario</label>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="col-md-5">
+            <partial name="_Conceptos" model="Model" />
+        </div>
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-success">Generar deuda masiva</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        $("#marcarTodos").on("change", function () {
+            $(".chk-puesto").prop("checked", this.checked);
+        });
+    </script>
+}

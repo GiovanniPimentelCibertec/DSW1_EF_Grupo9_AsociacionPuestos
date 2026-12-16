@@ -1,0 +1,17 @@
+@model GenerarDeudaRequest
+@{
+    var conceptos = (List<Concepto>)ViewBag.Conceptos;
+}
+
+<label class="form-label">Conceptos a cobrar</label>
+<div class="border rounded p-2">
+    @foreach (var c in conceptos)
+    {
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="IdsConceptos" value="@c.IdConcepto" id="con_@c.IdConcepto"
+                   checked="@Model.IdsConceptos.Contains(c.IdConcepto)" />
+            <label class="form-check-label" for="con_@c.IdConcepto">@c.Nombre (S/ @c.Importe.ToString("N2"))</label>
+        </div>
+    }
+</div>
+<div class="form-text">Cada concepto marcado genera un ítem de deuda aparte.</div>
